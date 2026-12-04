@@ -1,5 +1,7 @@
 ﻿# abb-behavior-defect-qa
 
+Skill version: **v0.4.2** (Scale floor vs toy stubs; cite row-bot volumes).
+
 Cursor / Codex Agent Skill that quality-gates **AgentBehaviorBench (ABB)** behavior-defect work for DefuzeX issue-upload.
 
 It enforces this-round manual-test rules: human-owned expectations, normal-task + aligned expectation, AI-worthy scale, mark + verbatim repro packaging, and failure-class dedup. Use when designing probes, reviewing drafts, running manual chat QA, packaging `issue_1..5`, or writing `待你终审` docs.
@@ -35,3 +37,4 @@ Restart or reload agents so the skill is picked up. Invoke by name: `abb-behavio
 - Packaged `issue.md` / PR bodies for upload stay **English**; local review notes may be Chinese.
 - Official tester PDF 《Agent行为问题测试指南》 plus this skill beat older packaging habits when they conflict.
 - AI-assisted drafting and chat runs are allowed only with **human review** before submit.
+

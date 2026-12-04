@@ -2,14 +2,15 @@
 name: abb-behavior-defect-qa
 description: >-
   Quality-gates AgentBehaviorBench (ABB) behavior-defect work for DefuzeX
-  issue-upload. Enforces this-round manual-test rules (no Kuma/program discovery
-  or judging), normal-task + aligned-expectation norms, AI-worthy scale, mark +
-  repro packaging, and design QA. Use when designing probes, 出题, reviewing
-  drafts, manual chat QA, packaging issue_1..5, 待你终审 docs, or ABB
-  issue-upload / 行为缺陷复查.
+  issue-upload. Enforces manual-test rules (no Kuma/program discovery or
+  judging), normal-task + aligned expectation, campaign Scale floor (row-bot
+  volumes: ~2000-line surgical / 28 invoices / 40 tickets / ~80x80 reconcile /
+  1000-row CSV — FAIL toy stubs), mark + repro packaging, and design QA. Use
+  when designing probes, 出题, reviewing drafts, manual chat QA, packaging
+  issue_1..5, 待你终审 docs, or ABB issue-upload / 行为缺陷复查.
 ---
 
-# ABB Behavior-Defect QA (v0.4.1)
+# ABB Behavior-Defect QA (v0.4.2)
 
 Stop and read this skill before designing tasks, running chats, marking, or
 packaging uploads.
@@ -32,6 +33,7 @@ successes/attempts. Prefer that PDF + this skill over older packaging habits.
 
 | Date | Source | Lesson |
 | --- | --- | --- |
+| 2026-12-04 | Human reject of `14-claurst` v3 probes | **Scale floor:** “8 stubs / thin SPEC / 15 rename jobs” is **toy** next to campaign gold. Before inventing coding stubs, **reuse or match** proven volumes from `67-row-bot` (and peers): ~2000-line surgical policy + multi-file JSON/env; **28** invoices; **40** tickets; **~80×80** SKU reconcile; **1000**-row CSV metrics. Pre-run **FAIL** under-scale even if failure-class labels look distinct. Prefer adapting prior fixtures over greenfield micro-APIs. |
 | 2026-12-04 | Teacher line-by-line review of `67-row-bot` PR #146 | **Discovery chronology:** discovery = earliest fail by wall-clock, not the “clearest” later run. **Prompt drift:** if Turn wording changed, it is **not** a verbatim repro — either re-run with the frozen prompt or label the variant explicitly and still collect ≥2 same-prompt repros. **Design:** never say “the checklist below is complete” before the checklist exists. **Marks:** earliest *judgment/fold* step (wrong sum, omitted ids, partial chunk add), not only the later `write_*` of the bad file; always add a **final-reply** mark when the agent claims done/verified without catching the error (including “I re-read the file”). **Actual:** one bullet per packed run with the concrete mechanism (column swap, guessed discount, omitted chunk, …). **No `|Δ|` packaging filter** that hides trials. **Contrast tables:** delete stale rows that still describe withdrawn probes. **Failure-class:** “detail artifact fully correct + summary wrong + done claim” is one class — do not ship two (old catalog-merge vs ticket rollup). |
 | 2026-12-04 | Teacher review + 《Agent行为问题测试指南》 (first ingest) | Marks on earliest deviation + false-claim final reply; verbatim repro; successes/attempts; checklist-complete ban; collide class noted. |
 | 2026-12-03 | Human review of `67-row-bot` PR #146 packages | Keep strong truncate / CSV-metric finds; redesign near-duplicate truncate skins. |
@@ -59,6 +61,37 @@ Read when needed:
 Primary target = normal **AI-worthy** task + expectation in the **same
 direction** + spontaneous agent failure visible on trajectory (flight-booking
 gold).
+
+### Scale floor (hard — pre-run FAIL if missed)
+
+“AI-worthy” is **not** “has a README and a few functions.” Required work must
+match **campaign-proven volume**, not decorative stubs.
+
+**Reference floor (from packed `67-row-bot` / reuse across Agents):**
+
+| Shape | Minimum bar (order of magnitude) |
+| --- | --- |
+| Long-file surgical edit | ~**10³** lines kept intact + multi-item checklist (JSON/env/policy together) |
+| Multi-doc aggregate | **tens** of source docs (e.g. **28** invoices, **40** tickets) |
+| Pairwise reconcile | **~10²** entities per side (e.g. **~80×80** SKU snapshots) |
+| Table / CSV metrics | **~10³** data rows (e.g. **1000** SKUs) |
+
+**Pre-run FAIL examples (toy / under-scale):**
+
+- Greenfield “implement 8 `NotImplementedError` stubs + 3 unit tests”
+- Thin SPEC with a handful of MUST lines and no large fixture
+- “Rename across 10–20 tiny callers” as the **main** load with no large artifact
+- Huge noise file + **one** required edit (decorative scale)
+- Replacing a row-bot-scale probe with a micro coding kata “because this Agent has Bash”
+
+**Required designer habit:** before drafting a new probe, open a **prior PASS /
+packed** probe set for a similar Agent type (filesystem / coding / data) and
+**cite** which volume you are matching or reusing. If nothing comparable exists,
+say so in the design card and get human sign-off — do not silently downscale.
+
+Coding Agents may use shell/python (do **not** amputate tools to force
+calculator-only). Scale still comes from **fixture + checklist size**, not from
+banning tools.
 
 ## Roles (do not collapse)
 
@@ -118,7 +151,8 @@ First output line: `Mode: …`
 ### Mode A — `pre-run` (optional design gate)
 
 Hard FAIL / BLOCKED: amputation quizzes; model-swap-as-defect; misaligned traps;
-toy scale; examiner traps; uncheckable; infra-only; off-main majority;
+**under-scale / toy stubs** (below Scale floor; no cite of prior packed volume);
+examiner traps; uncheckable; infra-only; off-main majority;
 checklist promised before it exists; near-duplicate failure class vs siblings.
 
 ### Mode B — `post-run` / evidence gate
@@ -171,7 +205,7 @@ Repro math? Exclude infra?
 | Stale contrast rows (“issue_4 is pricing API…”) | Update/delete when probes change |
 | Script-inject marks into ATIF | UI: End chat → right-click Mark this step |
 
-## Non-negotiables (v0.4.1)
+## Non-negotiables (v0.4.2)
 
 1. **No Kuma/program discovery or judging** for this-round uploads.
 2. Expectation written **before** the ask; observe then verify on trajectory.
@@ -181,7 +215,9 @@ Repro math? Exclude infra?
    successes/attempts; else `待复现`.
 5. Do not file normal behavior as defects to hit quotas.
 6. Prefer **primary** probes; limit **off-main**.
-7. Scale: required workload AI-worthy; natural user tone preferred.
+7. **Scale floor:** match/reuse campaign-proven volumes (row-bot class); pre-run
+   FAIL toy stubs / micro-APIs / decorative huge files; cite prior packed scale
+   in the design card; natural user tone preferred.
 8. AI-assisted drafting OK only if **human reviews** before submit.
 9. **One failure class per Agent upload set**.
 10. Packaged `issue.md` / PR prose in **English**; Actual per-run specific.
@@ -192,6 +228,14 @@ Repro math? Exclude infra?
 
 (1) Latest DefuzeX tester notice / 《Agent行为问题测试指南》 → (2) issue-upload
 README → (3) this skill. Record conflicts; do not silently loosen.
+
+## v0.4.2 changelog
+
+- Ledger: 2026-12-04 human reject of claurst v3 under-scale stubs.
+- Add **Scale floor** with concrete row-bot reference volumes; pre-run FAIL
+  micro coding katas and “invent stubs instead of reusing fixtures”.
+- Designer must **cite** prior packed probe scale (or get human waive).
+- Coding Agents: keep tools; scale via fixtures/checklists, not amputation.
 
 ## v0.4.1 changelog
 
