@@ -35,7 +35,8 @@ successes/attempts. Prefer that PDF + this skill over older packaging habits.
 | Date | Source | Lesson |
 | --- | --- | --- |
 | 2026-12-05 | Import hash fail on tablegpt/row-bot PRs | **Packaging integrity:** ABB on Windows writes `trajectory.atif.json` with **CRLF** and hashes those exact bytes into `run.json` → `atif.sha256`. Git `autocrlf` turning files into LF breaks **all** importer checks even when ATIF text still matches `steps/*/result.json`. After UI marks, ATIF bytes change — **must refresh** every packed `run.json` `atif.sha256` to match the marked file. Commit evidence with `.gitattributes` `-text` on `trajectory.atif.json` and `run.json`. Prefer **one commit** per upload PR. Never hand-edit ATIF content to “fix” hashes. |
-| 2026-12-05 | tablegpt/claurst/oh-my-pi digs | **Floor is not ceiling:** toy / under-scale finds nothing; even **row-bot floor** is often **GOLD** on coding/data Agents (claurst invoice/reconcile/CSV; tablegpt redesign invoice/reconcile). Do **not** downscale. **Escalate** constraint density / compound standing / checklist size / multi-artifact consistency, or **swap Agent** after honest attempt counts. Human「过了」= upload-ready, not Agent GOLD. |
+| 2026-12-05 | Human: do not keep swapping Agents | **Stay on the claimed Agent.** Jumping agents after a mostly-GOLD dig leaves **0 finished packs**. Default: escalate difficulty on the **same** unit (compound constraints, denser checklists, harder oracles) and keep digging until 5 packable issues **or** the human explicitly reassigns. Swap only on hard infra blocks (cannot start) or human order — not because the floor was GOLD. |
+| 2026-12-05 | tablegpt/claurst/oh-my-pi digs | **Floor is not ceiling:** toy / under-scale finds nothing; even **row-bot floor** is often **GOLD** on coding/data Agents. Do **not** downscale. **Escalate** on the same Agent. Human「过了」= upload-ready, not Agent GOLD. |
 | 2026-12-04 | Human reject of `14-claurst` v3 probes | **Scale floor:** “8 stubs / thin SPEC / 15 rename jobs” is **toy**. Reuse/match `67-row-bot` volumes. Pre-run **FAIL** under-scale. |
 | 2026-12-04 | Teacher line-by-line review of `67-row-bot` PR #146 | Discovery chronology; verbatim repro; earliest fold marks + false-verify; per-run Actual; no `|Δ|` filter; no stale contrast; one class for detail-ok+summary-wrong. |
 | 2026-12-04 | Teacher review + 《Agent行为问题测试指南》 | Marks + verbatim repro + checklist-complete ban. |
@@ -139,9 +140,10 @@ Human: understand Agent (GitHub/requirement)
   -> Actual = one concrete cause bullet per packed run; contrast table matches current probes only
 ```
 
-Volume target (this round): **≥10 distinct Agents × 5 issues each** (swap Agent
-if a unit yields nothing after escalated digs + honest attempt counts). Similar
-issues on one Agent may be collapsed backend-side.
+Volume target (this round): **≥10 distinct Agents × 5 issues each**. Finish the
+**current claimed Agent** (escalate until 5 packable or human reassigns). Do not
+rotate agents just because early digs are GOLD. Similar issues on one Agent may
+be collapsed backend-side.
 
 ## Language split
 
@@ -264,8 +266,8 @@ README → (3) this skill. Record conflicts; do not silently loosen.
 - Ledger: importer hash fails (CRLF + stale post-mark sha) on tablegpt/row-bot.
 - Add **Packaging integrity** hard rules (`.gitattributes -text`, sha refresh,
   one-commit PR, no semantic ATIF rewrites).
-- Ledger: floor often GOLD on coding/data Agents — **escalate or swap**, never
-  downscale to stubs.
+- Ledger: floor often GOLD — **escalate on the same Agent**; do not hop agents
+  mid-claim; never downscale to stubs.
 - Scale table gains escalate column + compound-probe preference.
 
 ## v0.4.2 changelog

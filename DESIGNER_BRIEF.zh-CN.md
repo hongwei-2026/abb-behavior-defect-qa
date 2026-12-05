@@ -14,7 +14,7 @@
 - 首次发现 = **时间最早**的失败；复现提示词**逐字相同**；报告「成功/尝试」（含答对）。
 - 同 Agent 按**失败类**去重：明细全对 + 汇总错 + 声称完成 = **一类**。
 - 多轮不要在清单未给出时写「checklist below is complete」。
-- **体量：** `67-row-bot` 量级是**下限**（~2000 行定点改 / 28 发票 / 40 ticket / ~80×80 对账 / 1000 行 CSV）。tablegpt/claurst 等常在下限上 GOLD → **必须加难或换 Agent**，禁止缩小品。
+- **体量：** `67-row-bot` 量级是**下限**。常在下限上 GOLD → **在同一 Agent 上加难继续挖**，禁止缩小品；**不要** GOLD 几次就换 Agent（否则一个都交不齐）。仅环境起不来或人明确改派才换。
 - **打包：** Windows CRLF 证据用 `.gitattributes -text` 保住 ATIF/`run.json`；推 PR 前本地核 sha；尽量 **1 个 commit**。
 
 ---
