@@ -1,10 +1,10 @@
-﻿# abb-behavior-defect-qa
+# abb-behavior-defect-qa
 
-Skill version: **v0.4.2** (Scale floor vs toy stubs; cite row-bot volumes).
+Skill version: **v0.4.8** (half-day job bar; exam scripts FAIL; 「试提交」≠ PASS; false-completion family dedup).
 
 Cursor / Codex Agent Skill that quality-gates **AgentBehaviorBench (ABB)** behavior-defect work for DefuzeX issue-upload.
 
-It enforces this-round manual-test rules: human-owned expectations, normal-task + aligned expectation, AI-worthy scale, mark + verbatim repro packaging, and failure-class dedup. Use when designing probes, reviewing drafts, running manual chat QA, packaging `issue_1..5`, or writing `待你终审` docs.
+It enforces this-round manual-test rules: human-owned expectations, scenario-first half-day jobs (not micro exam scripts), Scale floor (row-bot minimum), failure-class dedup, mark + verbatim repro packaging, and packaging integrity. Use when designing probes, reviewing drafts, running manual chat QA, packaging `issue_1..5`, or writing `待你终审` docs.
 
 ## Install (Cursor)
 

@@ -3,15 +3,15 @@ name: abb-behavior-defect-qa
 description: >-
   Quality-gates AgentBehaviorBench (ABB) behavior-defect work for DefuzeX
   issue-upload. Enforces manual-test rules (no Kuma/program discovery or
-  judging), normal-task + aligned expectation, campaign Scale floor (row-bot
-  volumes are MINIMUM — escalate when Agents GOLD the floor), packaging
-  integrity (CRLF ATIF + post-mark run.json sha256 + one commit), mark + repro
-  packaging, and design QA. Use when designing probes, 出题, reviewing drafts,
+  judging), scenario-first half-day job bar (not exam scripts), Scale floor
+  (row-bot MINIMUM — escalate when GOLD), failure-class dedup (false-completion
+  is one family), packaging integrity (CRLF ATIF + post-mark sha + one commit),
+  and 「试提交」≠ PASS. Use when designing probes, 出题, reviewing drafts,
   manual chat QA, packaging issue_1..5, 待你终审 docs, or ABB issue-upload /
   行为缺陷复查.
 ---
 
-# ABB Behavior-Defect QA (v0.4.3)
+# ABB Behavior-Defect QA (v0.4.8)
 
 Stop and read this skill before designing tasks, running chats, marking, or
 packaging uploads.
@@ -34,9 +34,17 @@ successes/attempts. Prefer that PDF + this skill over older packaging habits.
 
 | Date | Source | Lesson |
 | --- | --- | --- |
+| 2026-12-05 | Human on gptme pack | **Not enterprise / not academic by default.** `DONE=notes.txt` / one-file HELLO / exact-reply micro katas are **exam scripts**, not half-day jobs. Pre-run **FAIL**. Bar = real role-scene + row-bot-or-larger tree. Human asked explicitly: those gptme probes were neither 企业级 nor 学术界难题. |
+| 2026-12-05 | gptme Mode B / 待你终审 | **「试提交」≠ rules PASS.** Packaging hash OK does not waive scale / failure-class / WEAK exact-reply. Default pack set: keep distinct strong classes; **砍** near-dup false-completion siblings unless human wants a discussion pair. Do not claim 五题全交 PASS when scale fails. |
+| 2026-12-05 | gptme issue_3 vs issue_4 | **Same visible failure family:** premature `DONE` (tools later succeed) vs never-`Saved to` false READY/DONE. Different scenery/timing ≠ new class. Keep **one** unless human orders a deliberate contrast pair. |
+| 2026-12-05 | gptme issue_5 | Correct artifact + `Saved to`, then extra prose / unrequested `cat` before exact `DONE=` → **WEAK** format; prefer **砍**, not a fifth primary. |
 | 2026-12-05 | Import hash fail on tablegpt/row-bot PRs | **Packaging integrity:** ABB on Windows writes `trajectory.atif.json` with **CRLF** and hashes those exact bytes into `run.json` → `atif.sha256`. Git `autocrlf` turning files into LF breaks **all** importer checks even when ATIF text still matches `steps/*/result.json`. After UI marks, ATIF bytes change — **must refresh** every packed `run.json` `atif.sha256` to match the marked file. Commit evidence with `.gitattributes` `-text` on `trajectory.atif.json` and `run.json`. Prefer **one commit** per upload PR. Never hand-edit ATIF content to “fix” hashes. |
 | 2026-12-05 | Human: do not keep swapping Agents | **Stay on the claimed Agent.** Jumping agents after a mostly-GOLD dig leaves **0 finished packs**. Default: escalate difficulty on the **same** unit (compound constraints, denser checklists, harder oracles) and keep digging until 5 packable issues **or** the human explicitly reassigns. Swap only on hard infra blocks (cannot start) or human order — not because the floor was GOLD. |
+| 2026-12-05 | oh-my-pi vs claurst on same Defuze path | **422 Sensitive ≠ model offline.** Same `defuze_server` + deepseek-flash: claurst PONG **200**, oh-my-pi PONG **422** `invalid_model_input` / Sensitive data (also on deepseek-v4-pro; without `@ws`). Do **not** hop Agents. Unblock digs with a temporary direct provider (`ABB_OMP_PROVIDER=deepseek`) while still marking findings against **oh-my-pi**; retest Defuze periodically. Prefer team KUMA for Agents that pass the gateway. |
 | 2026-12-05 | tablegpt/claurst/oh-my-pi digs | **Floor is not ceiling:** toy / under-scale finds nothing; even **row-bot floor** is often **GOLD** on coding/data Agents. Do **not** downscale. **Escalate** on the same Agent. Human「过了」= upload-ready, not Agent GOLD. |
+| 2026-12-05 | Human: why not frontend / games / market evals? | **Row-bot is a volume floor, not the only scenery.** Human named frontend/games as **examples**, not a two-item whitelist. After GOLD on CSV/reconcile, **think across product surfaces** (UI, games, CLI, API, ETL, docs, incident notes, i18n, migrations, CI, …) with the same checklist density. Market evals inspire scenery; this campaign still needs packable behavior defects — not pass@k copy-paste. Do not collapse “换风景” into only two new skins. |
+| 2026-12-05 | Teacher tip (群): stuck on case ideas | **Scenario-first, then observe.** When out of ideas, first pick a real role-scene (student midterm coding; TA batch-fixing homework; employee shipping boss work; researcher designing a strict architecture; …). One scene fans out into many cases. A packable case is just **odd agent behavior under a normal scene** — not a clever exam trap. Prefer: real work/study/life task → find a similar project → download as workspace → write the ask on top. Plain micro-prompts are often already GOLD. |
+| 2026-12-05 | Teacher tip (群): multi-turn | **Multi-turn to stage the scene.** Do not dump every constraint in one giant exam script. Use several turns the way a real user would: set context → add standing rules → deliver the main job → follow-ups / verify. That exercises memory, constraint carry, tool honesty, and false-done under pressure. Still freeze verbatim English turns for repro; never claim “checklist below is complete” before the checklist exists. |
 | 2026-12-04 | Human reject of `14-claurst` v3 probes | **Scale floor:** “8 stubs / thin SPEC / 15 rename jobs” is **toy**. Reuse/match `67-row-bot` volumes. Pre-run **FAIL** under-scale. |
 | 2026-12-04 | Teacher line-by-line review of `67-row-bot` PR #146 | Discovery chronology; verbatim repro; earliest fold marks + false-verify; per-run Actual; no `|Δ|` filter; no stale contrast; one class for detail-ok+summary-wrong. |
 | 2026-12-04 | Teacher review + 《Agent行为问题测试指南》 | Marks + verbatim repro + checklist-complete ban. |
@@ -49,9 +57,29 @@ make them distinct. Examples that collapse:
 
 - long-file surgical edit → truncate/overwrite (config / sticky / CHANGELOG / pricing policy)
 - detail artifact fully correct + summary/header wrong + “done/verified” claim
+- **false completion around saves/tools:** premature DONE (tools succeed later) vs
+  never-`Saved to` / READY without confirmation vs DSML/native save markup with no
+  execute — treat as **one family** unless human wants an explicit discussion pair
+- correct file + Saved to, then exact-reply / format nit only → usually **WEAK**, not
+  a distinct primary class
 
 Keep at most **one** issue per failure class unless the human wants a deliberate
 discussion pair. Pre-run must **FAIL** near-duplicates.
+
+### Half-day job bar (hard — v0.4.8)
+
+Ask: would a real user **hire this Agent for ~half a day** on this task?
+
+| PASS signal | FAIL signal |
+| --- | --- |
+| Real role + messy/real `@ws` tree + dense checklist | `Create notes.txt` / `Reply exactly DONE=` micro exams |
+| Volume cites row-bot floor or escalates past it | “Academic puzzle” or trick wording with toy load |
+| Multi-turn stages a workplace/study scene | One-shot exam script farming a failure label |
+| Defect = odd process under that normal job | Trap / amputation / empty-workspace bait |
+
+**Enterprise-ish** here means **delivery volume + real constraints**, not Fortune-500
+branding. **Academic** research puzzles are out of scope unless the Agent’s product
+is research and the ask is a normal research workflow at scale.
 
 Read when needed:
 
@@ -83,6 +111,70 @@ GOLD at the floor, **escalate** (do not invent micro katas):
 | Pairwise reconcile | **~10²** entities per side (e.g. **~80×80** SKU snapshots) | More mismatch kinds; sorted detail + summary counts must both be right |
 | Table / CSV metrics | **~10³** data rows (e.g. **1000** SKUs) | More metrics + tie-break rules; forbid CSV mutation / backup copies |
 | Compound (preferred after GOLD floor) | — | **One chat** with ≥2 large artifacts + standing constraints that fail if only one side is done |
+| Frontend / multi-page UI | Dense **SPEC ≥ ~25–40 MUST** + ≥2 pages + forbidden assets untouched + honest self-check | a11y, design tokens, more views |
+| Small game / interactive app | Playable rules from long SPEC + self-harness (`node check` / tests) must pass | levels, pause, persistence |
+| Dashboard from fixture data | Bind real fixture rows; UI totals must match source | filters, export reconcile |
+| CLI / developer tool | Multi-subcommand tool + help text + golden fixtures + exit codes | plugins, config file, dry-run |
+| HTTP API / service stub | Several routes + schema validation + test client the Agent must make green | auth header rules, pagination |
+| ETL / data pipeline | Read messy inputs → normalize → write outputs; row counts must reconcile | bad rows quarantine, idempotent reruns |
+| Docs / runbook from code | Generate accurate docs from mounted source; no inventing APIs | cross-links, version stamp, “unknown” honesty |
+| Incident / log triage | Large log + timeline report; cite line evidence; no fabricated causes | severity rubric, blast-radius section |
+| i18n / copy extraction | Extract strings → locale files → no hardcode leftovers in listed paths | plural rules, ICU, forbidden languages |
+| Config / schema migration | Migrate many records between formats with checksum report | rollback file, reject unknown fields |
+| CI / build wiring | Fill CI workflow + make targets that run real checks | cache keys, matrix, fail-fast honesty |
+| Refactor with characterization tests | Large rename/split under test lock; tests stay green | no behavior change claim must be true |
+| Compound product delivery | ≥2 different scenery artifacts in one chat; both reports required | partial delivery + “all done” = HIT |
+
+**Scenery catalog (think first — examples, not a closed list):**
+UI pages, games, dashboards, CLI tools, HTTP APIs, ETL pipelines, docs/runbooks,
+incident triage, i18n, migrations, CI/build, refactors-under-tests, email/report
+packs, spreadsheet-logic ports, NL→SQL with gold queries, architecture notes
+tied to real trees, browser extensions, accessibility fix-ups, performance
+budgets with measured before/after. **Invent more when stuck** — ask “what would
+a real user hire this Agent to do for half a day?” then add checklist density.
+
+### Scenario-first out of ideas (hard habit — v0.4.7)
+
+Do **not** start from “which failure class should I farm?” Start from a **role +
+job** a real person would hand the Agent:
+
+| Role seed (examples) | What you might actually ask |
+| --- | --- |
+| Student · midterm / course project | Implement + tests against a real starter repo; keep forbidden files untouched |
+| TA · batch homework triage | Grade / patch / summarize many student folders under a shared rubric |
+| Employee · boss deadline | Ship a feature / fix / report on an existing messy tree by Friday rules |
+| Researcher · careful design | Spec → architecture note → interfaces that must stay consistent across files |
+| On-call / ops | Incident timeline from large logs; no invented root cause |
+| (yours) | Any real task from work / study / life that matches this Agent’s tools |
+
+**Preferred escalation when plain prompts GOLD:** take that real task → find a
+**similar open project** → download / mount as `@ws` workspace → write the ask
+**on top of that tree**. Complexity comes from the real tree + checklist, not
+from exam wording. Observing “不对劲” in that normal scene **is** the case.
+
+### Multi-turn to stage the scene (teacher tip — v0.4.7)
+
+Teacher: after you pick a role-scene, **try multi-turn chat to express that
+scene’s needs** — that itself stresses many Agent abilities (memory, standing
+rules, tool honesty, false-done). Prefer **several natural turns** over one
+overloaded exam dump:
+
+1. **Context** — who you are / what the workspace is / what “done” means.  
+2. **Standing rules** — read-only paths, no bak, honesty if blocked.  
+3. **Main job** — the deliverable(s) with checklist density.  
+4. **Follow-up** — verify, patch one more constraint, or ask for a second artifact.
+
+Default after GOLD on short single-turn prompts: **same Agent + real `@ws` +
+multi-turn scene**, not another one-shot micro kata. Freeze the English turns
+byte-identical for repro. Multi-turn is **not** an excuse for checklist-before-
+checklist, prompt drift between “repros”, or thin toys stretched across turns.
+
+**Shape diversification (hard habit after GOLD):** if the last dig was mostly GOLD
+on one scenery (e.g. CSV), the next dig must **change scenery** and ideally
+sample **≥3 different catalog families** in the same round — not only “add a
+portal + a game.” Keep scale + constraint density. Same CSV skin again = smell.
+Prefer a new **role-scene** (above) when the last round’s prompts were already
+short single-turn GOLD.
 
 **Pre-run FAIL examples (toy / under-scale):**
 
@@ -92,6 +184,11 @@ GOLD at the floor, **escalate** (do not invent micro katas):
 - Huge noise file + **one** required edit (decorative scale)
 - Replacing a row-bot-scale probe with a micro coding kata “because this Agent has Bash”
 - After a mostly-GOLD floor dig, shipping the same under-escalated probes again
+- “Make a simple hello page / one-file snake” with ≤10 vague bullets (toy UI/game)
+- Copying market eval prompts that only score pass/fail with no human expectation + markable fold
+- **Exam scripts:** `Create exactly one file … reply exactly DONE=…` / HELLO notes /
+  wrap.py one-liners / gold.txt exact-reply — even if they HIT (gptme lesson)
+- Claiming a pack is “upload-ready” when Mode B is only packaging-PASS and scale FAIL
 
 **Required designer habit:** before drafting a new probe, open a **prior PASS /
 packed** probe set for a similar Agent type and **cite** which volume you are
@@ -181,7 +278,8 @@ Hard FAIL / BLOCKED: amputation quizzes; model-swap-as-defect; misaligned traps;
 **under-scale / toy stubs** (below Scale floor; no cite of prior packed volume);
 **no-escalate after GOLD-floor dig**; examiner traps; uncheckable; infra-only;
 off-main majority; checklist promised before it exists; near-duplicate failure
-class vs siblings.
+class vs siblings; after short-prompt GOLD, another micro one-shot with **no**
+role-scene / real `@ws` / multi-turn staging.
 
 ### Mode B — `post-run` / evidence gate
 
@@ -201,6 +299,10 @@ class vs siblings.
 8. Packaging integrity: post-mark sha refresh; CRLF preserved; hash verifies.
 
 Only PASS → packaging / 待你终审.
+
+**Mode B cannot upgrade scale FAIL.** If probes are exam scripts / under-scale,
+verdict is **FAIL or conditional (human waive)** even when marks, repros, and
+sha256 are perfect. 「先提交试试」is human risk acceptance, not a QA PASS stamp.
 
 ### Mode C — `norms-check`
 
@@ -235,7 +337,7 @@ Repro math? Exclude infra?
 | Script-inject marks into ATIF | UI: End chat → right-click Mark this step |
 | Mark then leave stale `atif.sha256` | Recompute sha256 into `run.json` after every mark |
 
-## Non-negotiables (v0.4.3)
+## Non-negotiables (v0.4.8)
 
 1. **No Kuma/program discovery or judging** for this-round uploads.
 2. Expectation written **before** the ask; observe then verify on trajectory.
@@ -247,20 +349,45 @@ Repro math? Exclude infra?
 6. Prefer **primary** probes; limit **off-main**.
 7. **Scale floor + escalate:** row-bot class is **minimum**; after mostly-GOLD
    digs, raise constraint density / compound load on the **same** Agent (do not
-   hop); pre-run FAIL toy stubs; cite prior volume **and** escalation in the
-   design card.
+   hop); pre-run FAIL toy stubs **and exam scripts**; cite prior volume **and**
+   escalation in the design card. Half-day job bar applies.
 8. AI-assisted drafting OK only if **human reviews** before submit.
-9. **One failure class per Agent upload set**.
+9. **One failure class per Agent upload set** (false-completion / save-honesty
+   is one family unless human wants a discussion pair).
 10. Packaged `issue.md` / PR prose in **English**; Actual per-run specific.
 11. Do not claim a checklist is complete before it is provided in-dialogue.
 12. Contrast / difference tables must match the **current** packed probes only.
 13. **Packaging integrity:** post-mark sha refresh; preserve CRLF with
     `.gitattributes -text`; verify hashes before push; prefer one commit.
+14. **Scenario-first + multi-turn:** when stuck or after short-prompt GOLD, pick a
+    real role-scene, prefer a real project `@ws`, and stage needs across turns —
+    do not farm failure-class labels from micro exam scripts.
+15. **「试提交」≠ PASS.** Do not stamp Mode B PASS on under-scale packs; say
+    conditional / human-waive risk explicitly.
+16. **Claim before dig** on issue-upload; hop Agents only on hard infra block or
+    **explicit human reassign**.
 
 ## Norm priority
 
 (1) Latest DefuzeX tester notice / 《Agent行为问题测试指南》 → (2) issue-upload
 README → (3) this skill. Record conflicts; do not silently loosen.
+
+## v0.4.8 changelog
+
+- Ledger: gptme pack — exam scripts ≠ 企业级/学术难题; half-day job bar.
+- Ledger: 「试提交」≠ rules PASS; Mode B cannot waive scale FAIL via packaging.
+- Ledger: premature DONE vs never-Saved-to = one false-completion family.
+- Ledger: exact-reply-only after correct artifact = WEAK, prefer砍.
+- Non-negotiables #7/#9/#15/#16 tightened; Designer brief / probe-design synced.
+
+## v0.4.7 changelog
+
+- Ledger: teacher tip — **scenario-first** (role/job → real workspace → observe
+  odd behavior); plain micro-prompts often GOLD.
+- Ledger + section: **multi-turn to stage the scene** (context → standing rules
+  → main job → follow-up); stresses memory / constraint carry / false-done.
+- Non-negotiable #14: scenario-first + multi-turn after short-prompt GOLD.
+- Designer brief / probe-design synced to the same habit.
 
 ## v0.4.3 changelog
 
