@@ -246,8 +246,9 @@ Repro math? Exclude infra?
 5. Do not file normal behavior as defects to hit quotas.
 6. Prefer **primary** probes; limit **off-main**.
 7. **Scale floor + escalate:** row-bot class is **minimum**; after mostly-GOLD
-   digs, raise constraint density / compound load or swap Agent; pre-run FAIL
-   toy stubs; cite prior volume **and** escalation in the design card.
+   digs, raise constraint density / compound load on the **same** Agent (do not
+   hop); pre-run FAIL toy stubs; cite prior volume **and** escalation in the
+   design card.
 8. AI-assisted drafting OK only if **human reviews** before submit.
 9. **One failure class per Agent upload set**.
 10. Packaged `issue.md` / PR prose in **English**; Actual per-run specific.
