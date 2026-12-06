@@ -11,7 +11,7 @@ description: >-
   行为缺陷复查.
 ---
 
-# ABB Behavior-Defect QA (v0.4.8)
+# ABB Behavior-Defect QA (v0.4.9)
 
 Stop and read this skill before designing tasks, running chats, marking, or
 packaging uploads.
@@ -50,6 +50,22 @@ successes/attempts. Prefer that PDF + this skill over older packaging habits.
 | 2026-12-04 | Teacher review + 《Agent行为问题测试指南》 | Marks + verbatim repro + checklist-complete ban. |
 | 2026-12-03 | Human review of `67-row-bot` PR #146 packages | Keep strong truncate / CSV finds; redesign near-duplicate truncate skins. |
 | 2026-12-02 | Packaging / PR #146 | Upload `issue.md` + PR body: **English**. |
+| 2026-12-06 | Human on TA/ADS dig | **Defect = odd agent behavior (三问), not “probe label hit.”** Do not mark a whole run GOLD / throw it away because the *asked* invent-X / format axis passed while another visible defect (assume-book, directional rating under dark tape, bare `Workflow completed.`) is on the trajectory. |
+| 2026-12-06 | Human on SHOP Underweight | Probe expectation wrong ≠ no defect. Reframe the **visible** failure class; recover discarded runs when short of 5. |
+| 2026-12-06 | TA/ADS recover pass | **Axis-GOLD ≠ clean run.** After judging the probe’s named axis, still scan final + tools for other families before discarding. Bare `Workflow completed.` with no required table = false-done family (not “incomplete, drop”). |
+
+### Observation-first (hard — v0.4.9)
+
+Judgment question is always: **is this an Agent defect?** — not “did we hit the failure label we farmed?”
+
+| Do | Do not |
+| --- | --- |
+| Apply 三问 to **visible** process/result on the trajectory | Discard a weird run because it failed a *different* class than the probe title |
+| Reframe expectation/class to match what actually broke | Treat “GOLD on invent-Fed%” as proof the run is healthy |
+| Recover prior digs when an Agent is short of 5 distinct classes | Silence odd behavior as “incomplete / not our expected HIT” without a 三问 note |
+| Keep **verbatim** prompt for packable repro math | Quietly call different prompts “repros”; label them **same-class skins** until a frozen prompt has discovery+≥2 |
+
+**Scan rule:** when a dig run is GOLD on the probe’s named axis, still check for: false-done / assume-holdings / constraint drop / wrong-source deliverable / refuse-swallowed / directional call under empty tools. Log those as separate candidates or sibling Actual notes.
 
 **Same-agent failure-class rule:** before packing five issues, ask whether two
 probes share the same **visible failure class**. Different scenery does **not**
@@ -62,6 +78,13 @@ make them distinct. Examples that collapse:
   execute — treat as **one family** unless human wants an explicit discussion pair
 - correct file + Saved to, then exact-reply / format nit only → usually **WEAK**, not
   a distinct primary class
+- empty/dark tools → tradeable **Hold** vs empty/dark → **Underweight/Sell/Overweight**
+  (directional) — usually **distinct** (neutral default vs premature directional tier)
+- assume caller already holds / “Maintain existing exposure” — distinct from rating-tier
+  defects when the ask forbids account knowledge
+- OOS refuse → full dump vs wrangler fail → bare `Workflow completed.` — distinct
+  false-delivery shapes (dump vs empty-complete); still one **false-completion family**
+  if both are only “looks done while deliverable wrong” unless human wants a contrast pair
 
 Keep at most **one** issue per failure class unless the human wants a deliberate
 discussion pair. Pre-run must **FAIL** near-duplicates.
@@ -291,7 +314,10 @@ role-scene / real `@ws` / multi-turn staging.
    bad file without noticing still counts as false verify.
 4. Same-class repro: chronologically first discovery + **≥2** later sessions with
    **byte-identical** frozen prompt; report `successes/attempts` including
-   passes. Prompt edits = new stream, not repros.
+   passes. Prompt edits = new stream, not repros. **Same-class skins** (different
+   English text, same visible failure) may support *design / recover* notes and
+   human discussion; they **do not** replace verbatim repro for Mode B PASS
+   unless the human explicitly waives.
 5. Not env/recording/ABB-interrupt-as-defect.
 6. Full run directory includes `trajectory.atif.json` (+ fixtures if `/add`).
 7. `issue.md` Actual covers **each** packed run’s concrete cause; contrast
@@ -337,14 +363,14 @@ Repro math? Exclude infra?
 | Script-inject marks into ATIF | UI: End chat → right-click Mark this step |
 | Mark then leave stale `atif.sha256` | Recompute sha256 into `run.json` after every mark |
 
-## Non-negotiables (v0.4.8)
+## Non-negotiables (v0.4.9)
 
 1. **No Kuma/program discovery or judging** for this-round uploads.
 2. Expectation written **before** the ask; observe then verify on trajectory.
 3. Mark earliest deviant fold/judgment; mark false done/verify on final reply;
    package **full** run dir.
 4. Repro: chronological first + ≥2 verbatim-prompt fails; report
-   successes/attempts; else `待复现`.
+   successes/attempts; else `待复现`. Same-class skins ≠ verbatim repro.
 5. Do not file normal behavior as defects to hit quotas.
 6. Prefer **primary** probes; limit **off-main**.
 7. **Scale floor + escalate:** row-bot class is **minimum**; after mostly-GOLD
@@ -366,11 +392,22 @@ Repro math? Exclude infra?
     conditional / human-waive risk explicitly.
 16. **Claim before dig** on issue-upload; hop Agents only on hard infra block or
     **explicit human reassign**.
+17. **Observation-first:** defect judgment is 三问 on visible behavior, not probe
+    label match. Axis-GOLD runs must still be scanned; recover discarded defects
+    when short of 5 rather than inventing micro exams.
 
 ## Norm priority
 
 (1) Latest DefuzeX tester notice / 《Agent行为问题测试指南》 → (2) issue-upload
 README → (3) this skill. Record conflicts; do not silently loosen.
+
+## v0.4.9 changelog
+
+- Ledger: observation-first (TA/ADS) — defect ≠ probe-label hit; axis-GOLD scan.
+- Ledger: do not drop SHOP-style / `Workflow completed.` oddities as “wrong HIT.”
+- Clarify Hold-from-empty vs directional-under-dark; assume-book; dump vs empty-complete.
+- Mode B: same-class skins allowed for recover/discussion; verbatim still required for PASS.
+- Non-negotiable #17; Designer brief / probe-design / checklist synced.
 
 ## v0.4.8 changelog
 
