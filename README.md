@@ -1,6 +1,6 @@
 # abb-behavior-defect-qa
 
-Skill version: **v0.4.9** (observation-first; axis-GOLD still scan; skins ≠ verbatim repro; half-day bar; 「试提交」≠ PASS).
+Skill version: **v0.4.10** (capability-first from requirement.md; observation-first; skins ≠ verbatim; half-day bar; 「试提交」≠ PASS).
 
 Cursor / Codex Agent Skill that quality-gates **AgentBehaviorBench (ABB)** behavior-defect work for DefuzeX issue-upload.
 
